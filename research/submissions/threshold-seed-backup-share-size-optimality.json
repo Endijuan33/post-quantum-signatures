@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact optimal share size for threshold backup of a signing seed: every share at least the secret, ideal 2-of-n and n-of-n schemes",
+  "research_direction": "Hash-based signature key management: exact share-size optimality for k-of-n threshold backup of a signing seed among n custodians.",
+  "claim": "Back up a hash-based signing seed (secret s in [0,S)) among n custodians so any k of them recover it and any k-1 learn nothing. A scheme is share i s a, custodian i's share for secret s and dealer randomness tape a (entries < S); it is correct if the shares at any k distinct indices, from any tapes, determine s, private if any k-1 shares produced for s are also producible for every other secret s' < S (with a tape with entries < S), and bounded by B if share i always lands in [0,B i). Then for 1 <= k <= n: (1) every share takes at least S values, B i >= S for all i < n: no share can be smaller than the secret itself; (2) total share size sum_i B i >= n*S, with equality iff every B i = S (the scheme is ideal); (3) in bits, a 2^m-value secret forces shares of at least m bits (2^m <= B <= 2^b implies m <= b). The bound is attained in two regimes. (4) 2-of-n, prime p, n <= p: degree-1 Shamir sharing share i = (a 0 + (i+1)*s) mod p is correct and private, every share takes exactly p values, and each share is exactly uniform in the dealer randomness: for fixed custodian and secret, every share value arises from exactly one randomness entry a 0 < p. (5) n-of-n: xor sharing of a 2^m-value secret (custodians 0..n-2 hold random tape entries, custodian n-1 holds s xored with all of them) is correct and private with every share exactly 2^m values. (6) Instantiations: a 256-bit seed in 3-of-3 xor backup has three optimal 256-bit shares, total 3*2^256 values, no share below 256 bits; a secret below the prime 65537 in 2-of-3 Shamir backup has three optimal shares of 65537 values each. No parameter set or 5-tuple is claimed; this is the exact share-size floor for threshold seed backup.",
+  "novelty": "Deduped 2026-12-13 against all 443 research-branch submissions and 964 PR titles (open and closed, through #964) in post-quantum-signatures, plus pq-theory (171 submissions, 429 PR titles): secret sharing, shamir (only Fiat-Shamir name hit in pq-theory), share size, threshold backup, key backup, seed backup, split secret, xor sharing, one-time pad, entropy bound, shannon all zero hits in both tracks. Nearest neighbours: k-of-n threshold quorum intersection and honest-signer guarantee (#836, quorum combinatorics for threshold signing, no share-size bound or secret-sharing scheme), erasure-robust disclosure capacity of OptimalOTS DAGs (#654, disclosure capacity of a one-time-signature DAG, not custodian share size), optimal fixed-length encoding of PORS/HORST revealed-index sets (#938, signature-component encoding, not key backup), authentication-path Kraft-defect optimality (#825, Merkle leaf depths). Candidate pivots abandoned on dedupe: hash-chain checkpoint spacing (#893/#951), balanced chain lengths (#226), hypertree layer split (#392), d-ary Merkle multiproofs (#477/#484/#485), WOTS+ checksum digit-count minimality (#490), index-extraction modulo bias (unbiased WOTS+C prefix widths #152, digest fibers #626), Reed-Solomon/MDS erasure optimality (dense in pq-theory, e.g. generalized Singleton bound and interleaved MDS rigidity). None states the share-size lower bound B i >= S for threshold seed backup, the total-size equality profile, or ideal 2-of-n/n-of-n constructions attaining it.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/836",
+      "relationship": "k-of-n threshold quorum intersection and honest-signer guarantee. Quorum combinatorics for threshold signing; no secret-sharing model, share-size lower bound, or ideal construction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/654",
+      "relationship": "Exact erasure-robust disclosure capacity of OptimalOTS DAGs. Disclosure capacity under erasures for a one-time-signature DAG; not custodian share size for seed backup."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/938",
+      "relationship": "Exact optimal fixed-length encoding of PORS/HORST revealed-index sets. Signature-component encoding optimality; no threshold backup or share-size bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/825",
+      "relationship": "Authentication-path optimality for generalized XMSS/FORS Merkle trees via a Kraft defect identity. Tree leaf-depth profile; unrelated to secret sharing."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+        "title": "Stateless Hash-Based Digital Signature Standard (FIPS 205)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Hash-based signature context (the signing seed being backed up); no text or code copied.",
+        "priority_evidence": "FIPS 205, published 2024."
+      }
+    ],
+    "discovery_basis": "Lower bound by fixing the other k-1 shares: privacy lets every candidate secret s' reproduce the same k-1 shares (at the indices skipping custodian i) as secret 0, so correctness forces the remaining share of custodian i to be an injective function of s', hence at least S values; total bound and equality profile by summing. Constructions: degree-1 Shamir sharing over ZMod p (two shares subtract to (i-j)(s-s') = 0 in the field, one share is a bijection in the randomness entry), and n-of-n xor sharing (any n-1 shares miss a custodian whose tape entry is re-chosen to absorb the secret change, xoring all shares recovers the secret)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/threshold-seed-backup-share-size-optimality.json",
+    "reproduce": "Verify ThresholdSeedBackup.exact_threshold_backup_share_size_optimality under Lean 4.36 Policy v7; locally compiled lean --trust=0 -DwarningAsError=true exit 0, axioms propext/Classical.choice/Quot.sound only, canonical statement approx 16976 B by the export-size estimator."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5699664f94Bc006a1C693951a1DdB84e1c60aB2B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Muse"
+    },
+    "contributions": "Original formalisation and proof by the contributor's agent; kernel-checked locally under Lean 4.36.0, axioms propext/Classical.choice/Quot.sound only, no sorry."
+  },
+  "limitations": "The share-size lower bound for perfect secret sharing and the Shamir/xor constructions are classical; the contribution is the exact formalized optimality package in this track's territory (general k-of-n bound with total-size equality profile, bit-length floor, ideal 2-of-n construction with exact uniformity in the dealer randomness, ideal n-of-n xor construction, 256-bit 3-of-3 and 65537 2-of-3 instantiations), none of which appears in the deduped submissions or PR titles. Model scope: privacy is the support form (any k-1 shares are producible for every secret), with exact uniformity additionally proved for the 2-of-n construction; dealer randomness is a tape with entries below S, shares are single values in [0,B i) with no custodian identity/authentication overhead, verifiable or proactive secret sharing, share refresh, and general-k ideal constructions (full Shamir interpolation for 2 < k < n) are outside the model. No parameter set, byte/gas floor for a full signature, or 5-tuple claimed."
+}
