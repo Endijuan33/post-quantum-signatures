@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact optimal prefix encoding of N signature indices: Kraft bound, equality profile, 19.951424-bit average at N=1000000",
+  "research_direction": "Hash-based signature-size combinatorics: exact optimal average bit length for prefix-free encoding of a signature index among N.",
+  "claim": "A stateful hash-based signature (XMSS/LMS-style) or any scheme choosing uniformly among N indices must communicate which index was used. Encode index i < N by a binary codeword of length len i and value val i < 2^(len i), prefix-free: no codeword is a prefix of another (for len i <= len j, i != j, the top len i bits of val j differ from val i). Let L >= 1 with 2^(L-1) < N <= 2^L, so L is the least fixed length (every b < L has 2^b < N). Then: (1) Kraft inequality: for every M bounding all lengths, sum_i 2^(M - len i) <= 2^M; (2) total-length lower bound: every prefix-free code has total length at least N*L + N - 2^L, i.e. average length at least L - (2^L - N)/N, strictly below the fixed L bits whenever N is not a power of two; (3) equality profile: any code attaining the bound has every length equal to L-1 or L; (4) matching construction: the explicit code giving the first 2^L - N indices length L-1 (values 0..2^L-N-1) and the remaining indices length L (values 2^L-N+i) is valid and prefix-free, has exactly 2^L - N short codewords, total length N*L - (2^L - N), saving exactly 2^L - N bits over fixed L-bit encoding across all N indices; (5) instantiation N = 1000000, L = 20: every prefix-free encoding of the signature index has total length at least 19951424 bits over all indices, attained with 48576 indices at 19 bits and the rest at 20, average exactly 19.951424 bits against the fixed 20. No parameter set or 5-tuple is claimed; this is the exact average-size floor for communicating the index.",
+  "novelty": "Deduped 2026-12-13 against all 439 research-branch submissions and 957 PR titles (open and closed, through #958) in post-quantum-signatures, plus pq-theory (167 submissions, 421 PR titles): huffman, prefix-free, prefix code, average length, variable-length encoding, entropy coding, arithmetic coding, shannon, encoding length, bit length, least bit all zero hits in both tracks; kraft has exactly one hit, the credited authentication-path Kraft-defect optimality (#825, leaf-depth profile of a Merkle tree, not codeword-length optimality for an index). Nearest neighbours: optimal fixed-length encoding of PORS/HORST revealed-index sets (#938, fixed-length subset rank, no variable-length average or Kraft defect argument), leanSig chain-index encoding with optimal label allocation (#601, tweak/label allocation), mixed-radix hypertree index codec (#827, fixed mixed-radix digits), XMSS authentication path completeness (#837). Candidate pivots abandoned on dedupe: WOTS+ checksum digit-count minimality (checksum capacity necessity/sufficiency already #490/#396), hash-chain checkpoint spacing (#893/#951), balanced chain lengths (#226), hypertree layer split (#392), d-ary Merkle multiproofs (#477/#484/#485). None states the Kraft inequality for index codewords, the exact optimal average length L - (2^L-N)/N with equality profile, or the 19.951424-bit optimum at N = 1000000.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/825",
+      "relationship": "Authentication-path optimality for generalized XMSS/FORS Merkle trees via a Kraft defect identity on leaf depths. Different object (tree leaf-depth profile); no prefix-code average-length bound for encoding an index."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/938",
+      "relationship": "Exact optimal fixed-length encoding of PORS/HORST revealed-index sets (subset rank bijection). Fixed-length codewords for subsets; no variable-length prefix code, Kraft inequality, or average-length optimum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/601",
+      "relationship": "Tweak-alias multi-target law with optimal label allocation and leanSig chain-index encoding. Label allocation, not prefix-free index encoding optimality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/827",
+      "relationship": "Exact mixed-radix hypertree index codec. Fixed mixed-radix digit representation of a hypertree index; no variable-length average optimum or equality profile."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/490",
+      "relationship": "Checksum capacity necessity and sufficiency for mixed-radix WOTS+. Digit-capacity dichotomy for checksums; unrelated to prefix encoding of an index."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+        "title": "Stateless Hash-Based Digital Signature Standard (FIPS 205)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Hash-based signature context (index communication in stateful/stateless hash-based schemes); no text or code copied.",
+        "priority_evidence": "FIPS 205, published 2024."
+      }
+    ],
+    "discovery_basis": "Kraft inequality by dyadic-block counting: codeword i blocks 2^(M-len i) depth-M leaves, blocks are pairwise disjoint because a common leaf forces the shorter codeword to be a prefix of the longer (division by powers of two). Total-length bound by a defect argument: each codeword contributes nonnegative defect 2^(M-len i) - 2^(M-L)*(1+L-len i) (using 1+d <= 2^d), defects sum against Kraft to force total >= N*L+N-2^L, and equality forces every defect to vanish, hence every length is L-1 or L (using d+2 <= 2^d for d >= 2). Construction: short values below 2^L-N at length L-1, long values 2^L-N+i at length L, whose (L-1)-bit prefixes start at 2^L-N."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/prefix-optimal-signature-index-encoding.json",
+    "reproduce": "Verify PrefixIndexEncoding.exact_prefix_index_encoding_optimality under Lean 4.36 Policy v7; locally compiled lean --trust=0 -DwarningAsError=true exit 0, axioms propext/Classical.choice/Quot.sound only, canonical statement approx 15571 B by the export-size estimator."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5699664f94Bc006a1C693951a1DdB84e1c60aB2B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Muse"
+    },
+    "contributions": "Original formalisation and proof by the contributor's agent; kernel-checked locally under Lean 4.36.0, axioms propext/Classical.choice/Quot.sound only, no sorry."
+  },
+  "limitations": "Kraft's inequality and the optimal length profile for equally likely symbols are classical; the contribution is the exact formalized optimality package in this track's territory (Kraft bound for index codewords, matching construction, equality profile, exact saving 2^L-N bits, and the N=1000000 instantiation), none of which appears in the deduped submissions or PR titles. Model scope: the index is communicated as a standalone prefix-free codeword and optimality is for the uniform average over all N indices; joint encoding with authentication paths or other signature components, non-uniform index distributions (true Huffman coding), byte-alignment rounding, and parsing/security considerations of variable-length fields in deployed formats (which fix the index width) are outside the model. No parameter set, byte/gas floor for a full signature, or 5-tuple claimed."
+}
