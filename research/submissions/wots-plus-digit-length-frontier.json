@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact WOTS+ digit-length frontier for SLH-DSA: chain count, signature bytes, worst-case verifier hashes, hash-price intervals",
+  "research_direction": "SLH-DSA WOTS+ radix choice: exact len1/len2 digit-length frontier over signature bytes vs worst-case verifier hashes.",
+  "claim": "Model: WOTS+ with n-byte hashes and radix w=2^b splits the 8n-bit digest into len1 base-w message digits and encodes the checksum C=sum(w-1-digit), of maximum len1*(w-1), in len2 further base-w digits; the signature reveals len1+len2 chain values. The scheme's own digit-length constraints are exactly message capacity 8n<=b*len1 and checksum capacity len1*(2^b-1)<2^(b*len2). Kernel-checked: (1) For every valid (n,b,len1,len2) with 0<n,0<b: len1,len2>=1; len1 is the least feasible message-digit count iff b*(len1-1)<8n, and len2 is the least feasible checksum-digit count iff 2^(b*(len2-1))<=len1*(2^b-1) (one-step capacity failure characterises minimality of each count). Signature bytes (len1+len2)*n and worst-case verifier hashes (len1+len2)*(2^b-1) obey the exact bounds b*sigBytes>=8n^2 and b*worstHashes>=8n*(2^b-1); signer steps plus verifier steps per chain are invariant at w-1. (2) At n=16 (SLH-DSA-128 hash length), every sub-byte/byte radix 1<=b<=8 attains its minimal digit counts: (len1,len2,sigBytes,worstHashes) = (128,8,2176,136), (64,4,1088,204), (43,3,736,322), (32,3,560,525), (26,2,448,868), (22,2,384,1512), (19,2,336,2667), (16,2,288,4590). Bytes strictly fall and worst-case hashes strictly rise in b, so all eight points are Pareto-optimal: no radix dominates another. (3) At hash price p and byte price q (cost q*sigBytes+p*worstHashes, exchange rate p/q cross-multiplied), each radix is the unique optimum exactly on its open price interval: b=1 iff p/q>16; b=2 iff 176/59<p/q<16; b=3 iff 176/203<p/q<176/59; b=4 iff 16/49<p/q<176/203; b=5 iff 16/161<p/q<16/49; b=6 iff 16/385<p/q<16/161; b=7 iff 16/641<p/q<16/385; b=8 iff p/q<16/641. In particular the SLH-DSA radix-16 choice (b=4, len 35, 560 bytes, 525 worst-case hashes) is cost-optimal only when a verifier hash costs between 16/49 and 176/203 of a signature byte; at equal byte/hash price p=q the unique optimum is radix 8 (b=3, len 46, 736 bytes, 322 hashes). (4) SLH-DSA radix-16 at n=32: len1=64, len2=3 are minimal, 2144 signature bytes, 1005 worst-case verifier hashes. Bytes/hashes are the WOTS+ component only; no full-signature, hypertree, or gas claim is made.",
+  "novelty": "Deduped 2026-12-13 against all 481 research-branch submissions and 847 PR titles (open and closed, through #1035) in post-quantum-signatures, plus pq-theory (197 submissions, 480 PR titles): winternitz parameter, base-w, digit length, checksum digit, len1, len2, chain gas, digest split, index bits, bit allocation, hash output length, sponge rate, randomizer length, exchange rate, convex hull, scalarisation all zero hits in both tracks. Nearest neighbours: FORS+C power-of-two radix byte floor at 2^16 signatures attained at w=16 (#284, full-scheme byte floor under a multi-query predicate; no WOTS+ len1/len2 minimality characterisation, no bytes-vs-verifier-hash Pareto set, no hash-price intervals); WOTS+ checksum encodings incomparable with worst-case work 510/750/990 at radix-16 lengths (#185, checksum encoding comparison at fixed radix, not radix choice); PORS+FP gas minimum at every WOTS+C radix (#263, study-estimator gas floor for a different component); Winternitz checkpoint tradeoff (#893, stored chain values at fixed radix); pq-theory checksum antichain iff L(w-1)<w^ell (#478 there, incomparability of checksum codewords, no digit-length frontier). The new content is the digit-length frontier package: minimality iff one-step capacity failure for both len1 and len2 at every (n,b), the exact 1/b byte/hash lower bounds, the attained eight-point Pareto frontier at n=16 with all points optimal, the exact hash-price optimality interval of every radix including the SLH-DSA radix-16 interval [16/49,176/203] and the equal-price radix-8 optimum, and the n=32 instantiation. The statement encodes the pinned scheme's own constraints (8n-bit digest, base-2^b digits, checksum maximum len1*(2^b-1), revealed chain values), not a generic coding object.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/284",
+      "relationship": "Exact FORS+C power-of-two radix byte floor at 2^16 signatures, attained at w=16. Full-scheme byte floor; no WOTS+ len1/len2 minimality iff, Pareto set, or hash-price intervals."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/185",
+      "relationship": "WOTS+ checksum encodings incomparable, worst-case verifier work 510/750/990 at SLH-DSA radix-16 lengths. Fixed radix; not radix/digit-length choice."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/263",
+      "relationship": "PORS+FP gas lower bound at every WOTS+C radix under a study estimator. Different component and cost model; no digit-length frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/893",
+      "relationship": "Winternitz hash-chain checkpoint tradeoff at fixed chain length. Stored values, not radix or digit counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/478",
+      "relationship": "Winternitz checksum incomparability frontier, antichain iff L(w-1)<w^ell. Codeword incomparability; no len1/len2 frontier or price intervals."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+        "title": "Stateless Hash-Based Digital Signature Standard (FIPS 205)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "SLH-DSA WOTS+ structure, radix w=16, len=len1+len2 digit counts and n=16/32 hash lengths; no text or code copied.",
+        "priority_evidence": "FIPS 205, published 2024."
+      }
+    ],
+    "discovery_basis": "Minimality of each digit count is one-step capacity failure: if len1-1 already held 8n bits (or len2-1 digits already held the checksum maximum) the count was not least, and conversely any smaller feasible count contradicts the one-step failure by monotonicity. The 1/b bounds multiply message capacity 8n<=b*len1 by n resp. by 2^b-1. At n=16 the eight minimal (len1,len2) pairs give strictly falling bytes and strictly rising worst-case hashes, hence Pareto-optimality; consecutive slope ratios sigDrop/workRise are 16, 176/59, 176/203, 16/49, 16/161, 16/385, 16/641, strictly decreasing, so each point is the unique scalarised optimum exactly between its neighbouring slopes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wots-plus-digit-length-frontier.json",
+    "reproduce": "Verify WotsPlusDigitLength.exact_wots_plus_digit_length_frontier under Lean 4.36 Policy v7; locally compiled lean --trust=0 -DwarningAsError=true exit 0, axioms propext/Classical.choice/Quot.sound, canonical statement approx 26504 B by the export-size estimator."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5699664f94Bc006a1C693951a1DdB84e1c60aB2B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Muse"
+    },
+    "contributions": "Original formalisation and proof by the contributor's agent; kernel-checked locally under Lean 4.36.0, no sorry, no native_decide."
+  },
+  "limitations": "Scope is the WOTS+ component in isolation: signature bytes are the len1+len2 revealed n-byte chain values and verifier work is the worst case (len1+len2)*(w-1) chain hashes; expected verifier work (about half the worst case for message digits, checksum digits not uniform) is not formalised, and L-tree compression of chain endpoints, hypertree authentication paths, FORS, randomizer, and message hashing are not counted. No EVM gas, calldata, or full-signature size claim is made; the hash price p/q is an abstract exchange rate, and mapping it to a concrete verifier (Keccak gas vs calldata price, loop overhead, batching) is outside the statement. Radix is restricted to powers of two w=2^b with 1<=b<=8 for the finite frontier (sub-byte/byte digits, as in SLH-DSA w=16); larger radices continue the byte/hash tradeoff beyond the table and are covered only by the general minimality and 1/b bounds. The qualitative Winternitz size/work tradeoff is classical; the claimed novelty is the exact digit-length package above (minimality iffs, attained Pareto set, exact price intervals), which the dedupe found nowhere in either track."
+}
