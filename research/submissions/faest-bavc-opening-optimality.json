@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact FAEST batch all-but-one opening optimality: unique minimal GGM seed opening and the twelve v3 parameter sets",
+  "research_direction": "FAEST v3 BAVC GGM seed opening optimality and the twelve v3 parameter sets",
+  "claim": "Model: a depth-K GGM tree, nodes as root paths, hidden leaf set H (in FAEST, one hidden leaf per small-VOLE vector, tau hidden leaves total). A boundary node covers no hidden leaf but its parent does; an opening is any set of revealed node seeds, none covering a hidden leaf, whose leaf sets partition the unhidden leaves (exactly what BAVC.Reconstruct needs to re-derive every unhidden leaf seed and recompute the commitment). Kernel-checked: (1) Every opening has at least as many seeds as the boundary opening, and equality holds iff the opening is exactly the boundary opening: the seed set BAVC.Open reveals (boundary siblings of the marked hidden paths) is the unique minimum, so no alternative node selection reconstructs the same unhidden leaves from fewer seeds. (2) The boundary opening attains the bound: it partitions the unhidden leaves. (3) One hidden leaf (plain all-but-one) needs exactly K seeds. (4) tau hidden leaves need at most tau*K seeds. (5) The FAEST challenge decomposition is exact: with nDelta = lambda - wgrind, tau1 = nDelta mod tau and k = floor(nDelta/tau)+1, the hidden-index bit lengths (k for tau1 instances, k-1 for the other tau-tau1) sum to exactly nDelta, so the batch challenge space is exactly 2^nDelta. (6) For the twelve FAEST v3 parameter sets (FAEST and FAEST-EM at lambda 128/192/256, small and fast), the specification formulas give (L, opening bytes, signature bytes): 128s (22528,1632,4066), 128f (2304,1728,5170), 192s (40960,3888,9410), 192f (5120,3912,11738), 256s (61440,7200,16626), 256f (6400,7328,20856), EM-128s (22528,1648,3466), EM-128f (2304,1680,4170), EM-192s (49152,3888,7874), EM-192f (4352,4104,9818), EM-256s (61440,6976,14554), EM-256f (6400,7328,18084), where L = tau1*2^k + (tau-tau1)*2^(k-1) is the GGM leaf count, opening bytes = Topen*lambda/8, and signature bytes follow the v3 size formula with nmask=10, dzk=7.",
+  "novelty": "Deduped 2026-12-13 against all 541 research-branch submissions and 1195 PR titles (open and closed, through #1196) in post-quantum-signatures, plus pq-theory (229 submissions, 591 PR titles): faest, vole, ggm, all-but-one, bavc, vector commitment, batch commitment, puncturing, picnic, aes and quicksilver terms all zero hits in both tracks. Nearest neighbours: exact Merkle multiproof node conservation for PORS+FP (#1066) and PORS multiproof size (#1168) count authentication nodes for revealed FORS/PORS leaves, not seed openings that hide one leaf per vector; XMSS two-leaf shared authentication path (#976) is two leaves in one Merkle tree; space-time pebbling for XMSS/FORS/L-trees (#1153) is signer recomputation, not opening size; seed-expansion counter frontier (#1186) is PRF counter width. None states FAEST/BAVC opening optimality, the unique-minimum characterisation of the boundary seed set, the tau*K batch bound, the exact nDelta challenge decomposition, or the twelve v3 (L, opening, signature) triples. The optimality is intrinsic to the FAEST verifier (reconstruct all unhidden leaves, reveal none of the hidden ones), not a contributor-defined cost: the lower bound holds for every node set partitioning the complement, with equality iff it is the boundary set BAVC.Open outputs.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1066",
+      "relationship": "Exact Merkle multiproof node conservation and PORS+FP bounds. Authentication nodes for revealed leaves; no all-but-one seed opening."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1168",
+      "relationship": "Exact multiproof-size law for PORS+FP revealed leaves. Different object: revealed-leaf authentication, not hidden-leaf seed opening."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/976",
+      "relationship": "XMSS two-leaf shared authentication-path law. Two leaves, Merkle siblings; no batch hidden set or uniqueness of a minimum opening."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1153",
+      "relationship": "Space-time pebbling law for XMSS/FORS/L-trees. Signer recomputation registers, not verifier opening size."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1186",
+      "relationship": "Seed-expansion counter frontier for hash-based signers. PRF counter width and wrap-around reuse; no GGM opening."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://faest.info/faest-spec-v3.0.pdf",
+        "title": "FAEST v3: Algorithm Specifications, Version 3.0 (1 Sep 2026)",
+        "authors": [
+          "FAEST Team"
+        ],
+        "relationship": "BAVC construction (Section 5.2: marked hidden paths, boundary sibling seeds, Topen abort), derived parameters (Table 5.1: nDelta, tau1, k, L), parameter sets and signature-size formula (Section 3.1, Table 3.2); no text or code copied.",
+        "priority_evidence": "FAEST v3 specification dated 1 Sep 2026; accessed 2026-12-13."
+      }
+    ],
+    "discovery_basis": "BAVC.Open reveals exactly the boundary siblings of the marked hidden paths and aborts when their count exceeds Topen. Every revealed node in any valid opening lies inside a unique boundary subtree, and each boundary subtree must contain a revealed node to cover its leaves, so any opening has at least the boundary count; equality forces one revealed node per boundary subtree, and a proper descendant would leave part of its boundary subtree to a second revealed node, contradicting injectivity, so the boundary set is the unique minimum. A boundary node is the sibling of a hidden leaf's ancestor at its depth, giving the tau*K bound and exactly K for one hidden leaf. The derived-parameter formulas are the division algorithm applied to nDelta and tau, and the twelve triples are direct evaluation of the v3 formulas."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/faest-bavc-opening-optimality.json",
+    "reproduce": "Verify FaestBavc.exact_opening_optimality under Lean 4.36 Policy v7; locally compiled lean --trust=0 -DwarningAsError=true exit 0, axioms propext/Classical.choice/Quot.sound, canonical statement approx 25903 B by the export-size estimator."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5699664f94Bc006a1C693951a1DdB84e1c60aB2B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Muse"
+    },
+    "contributions": "Original formalisation and proof by the contributor's agent; kernel-checked locally under Lean 4.36.0, no sorry, no native_decide."
+  },
+  "limitations": "The general optimality theorem is stated for a perfect depth-K GGM tree with hidden leaves at depth K; the FAEST v3 tree is complete with L leaves (L not a power of two), where BAVC.Open uses the same marked-path boundary-sibling rule and Topen abort, but the formal lower bound and uniqueness are proved in the perfect-tree model, not re-proved for the complete-tree leaf placement (PosInTree interleaving) or the distribution of opening sizes over random challenges, so no claim is made about the rejection probability at the chosen Topen values. Opening bytes are the padded Topen*lambda/8 term of the signature; leaf commitments for hidden leaves, correction values and all other signature components enter only through the v3 size formula evaluation. Security of FAEST (VOLE-in-the-head soundness, grinding, AES one-wayness) is taken from the specification and not formalised; parameter sets are v3.0 (1 Sep 2026) and may change in later rounds. The qualitative fact that boundary siblings open all-but-tau leaves is in the specification; claimed novelty is the exact optimality package above (lower bound over all openings, equality iff boundary, attainability, singleton and batch counts, exact challenge decomposition, twelve-set triples), which the dedupe found nowhere in either track."
+}
