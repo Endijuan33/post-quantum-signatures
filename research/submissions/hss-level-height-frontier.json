@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact HSS level/height frontier at fixed capacity: RFC 8554 signature bytes vs setup leaf key generations, price intervals",
+  "research_direction": "RFC 8554 HSS uniform level/height choice at fixed signing capacity: signature bytes vs one-tree-per-level setup work.",
+  "claim": "Model: uniform HSS (RFC 8554) with L levels of LMS tree height h, hash length n, LM-OTS chain count p and Winternitz width b bits signs 2^(L*h) messages. An LMS signature is 12+(p+1+h)*n bytes (leaf index, LM-OTS typecode, randomiser C, p chain values, LMS typecode, h path nodes); an HSS signature adds the 4-byte Nspk count, one LMS signature per level, and the signed LMS public key (24+n bytes: two typecodes, 16-byte identifier, root) for each lower level. Setup work is materialising one LMS tree per level before the first signature: L*2^h leaf one-time-key generations, each p chains of 2^b-1 hashes. Kernel-checked: (1) For every L>=1, exact decomposition hssBytes+(20+n)=n*(L*h)+L*(36+n+(p+1)*n): authentication-path bytes plus a per-level charge, minus the one public key not carried. Hence at fixed capacity exponent L*h signature bytes strictly increase with L, and the byte lower bound n*(L*h)+(36+n+(p+1)*n)-(20+n) is attained iff L=1. Worst-case verifier hashes are L*(p*(2^b-1)+h); setup chain hashes are setupUnits*p*(2^b-1). (2) The RFC 8554 allowed factorisations (1<=L<=8, h in {5,10,15,20,25}) of capacity exponent 40 are exactly (L,h)=(2,20),(4,10),(8,5): no single tree reaches 2^40 signatures. (3) At n=32,p=34,b=8 (LMOTS_SHA256_N32_W8, per-leaf setup 8670 chain hashes): capacity 2^20 points (L,h,bytes,setupUnits,setupHashes)=(1,20,1776,1048576,9091153920),(2,10,2964,2048,17756160),(4,5,5340,128,1109760); capacity 2^40 points (2,20,3604,2097152,18182307840),(4,10,5980,4096,35512320),(8,5,10732,256,2219520), with worst-case verifier hashes 17380,34720,69400. Bytes strictly rise and setup strictly falls along each frontier, so all six points are Pareto-optimal; each extra level at n=32,p=34 costs exactly 1188 signature bytes. (4) At capacity 2^40, with byte price q and setup-unit price r (cost q*bytes+r*setupUnits), (2,20) is cost-optimal over all allowed factorisations iff 261632*r<=297*q, (4,10) iff 297*q<=261632*r and 80*r<=99*q, (8,5) iff 99*q<=80*r; on the strict intervals the optimum is unique. So the 2-level choice is optimal only when one materialised leaf key generation costs under 297/261632 of a signature byte, and the 8-level choice once it costs over 99/80 bytes.",
+  "novelty": "Deduped 2026-12-13 against all 499 research-branch submissions and 1065 PR titles (open and closed, through #1066) in post-quantum-signatures, plus pq-theory (204 submissions, 510 PR titles): lms, hss, leighton, rfc 8554, 8554, sp 800-208, setup cost, first signature, height 25, state size, signature capacity all zero hits in both tracks; bds and pebbling also zero. Nearest neighbours: LM-OTS checksum-chain minimality dichotomy (#1062, chain-count minimality inside one LM-OTS key; no levels, heights, capacity or setup frontier); WOTS+ digit-length frontier for SLH-DSA (#1041, radix choice in a stateless scheme); retained right-sibling memory vs peak Keccak calls for height-32 leanXMSS traversal (#761, signer traversal state for XMSS, not HSS level/height choice); end-to-end permutation cost and keygen break-even for pinned leanXMSS (#641, one pinned XMSS parameter set); forward-secure hash-based signer state law (#950, seed-cover state, not signature bytes vs setup). The new content is the HSS-specific package: exact byte decomposition into path bytes plus per-level charge 36+n+(p+1)*n with equality iff L=1, strict byte increase at fixed capacity exponent, completeness of the RFC 8554 allowed factorisations of 2^40, the attained six-point Pareto table at LMOTS_SHA256_N32_W8 with the exact 1188-byte per-level charge, and the exact setup-price optimality intervals including uniqueness. Every quantity is an RFC 8554 scheme quantity (typecodes, identifier, signed public keys, tree heights, level cap), not a generic coding object.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1062",
+      "relationship": "LM-OTS checksum-chain minimality dichotomy. Chain count inside one LM-OTS key; no HSS levels/heights, capacity factorisations, or setup frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1041",
+      "relationship": "Exact WOTS+ digit-length frontier for SLH-DSA with hash-price intervals. Stateless radix choice; different scheme and cost variable."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/761",
+      "relationship": "Retained right-sibling memory vs peak Keccak calls for height-32 leanXMSS traversal. XMSS signer traversal state; not HSS level/height choice."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/641",
+      "relationship": "End-to-end permutation cost and keygen break-even for pinned leanXMSS. One pinned XMSS set; no capacity-fixed frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/950",
+      "relationship": "Forward-secure hash-based signer state law, dyadic seed cover. Signer state size; not signature bytes vs setup work."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.17487/RFC8554",
+        "title": "Leighton-Micali Hash-Based Signatures (RFC 8554)",
+        "authors": [
+          "D. McGrew",
+          "M. Curcio",
+          "S. Fluhrer"
+        ],
+        "relationship": "LMS/HSS wire formats, LM-OTS/LMS typecodes, heights {5,10,15,20,25}, level cap 8, p=34 at n=32,w=8; no text or code copied.",
+        "priority_evidence": "RFC 8554, published 2019."
+      }
+    ],
+    "discovery_basis": "Expanding the HSS wire format, the h path nodes of each level contribute n*(L*h) bytes in total, which is fixed at fixed capacity exponent, while everything else (LM-OTS signature, typecodes, signed public keys) is a per-level charge of 36+n+(p+1)*n bytes; so bytes are strictly increasing in L and minimised iff L=1. Setup units L*2^h fall along the allowed factorisations of 20 and 40 because halving h divides the leaf count by far more than the level count multiplies it. Consecutive slope ratios byte-rise/setup-fall at 2^40 are 2376/2093056=297/261632 and 4752/3840=99/80, strictly increasing, so each point is the unique scalarised optimum exactly between its neighbouring slopes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hss-level-height-frontier.json",
+    "reproduce": "Verify HssFrontier.exact_frontier under Lean 4.36 Policy v7; locally compiled lean --trust=0 -DwarningAsError=true exit 0, axioms propext/Classical.choice/Quot.sound, canonical statement approx 21528 B by the export-size estimator."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5699664f94Bc006a1C693951a1DdB84e1c60aB2B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Muse"
+    },
+    "contributions": "Original formalisation and proof by the contributor's agent; kernel-checked locally under Lean 4.36.0, no sorry, no native_decide."
+  },
+  "limitations": "Scope is uniform HSS (same height and LM-OTS type at every level, as in the RFC 8554 parameter sets used here); mixed-height HSS, which RFC 8554 permits, is covered only by the general decomposition at each uniform point, not optimised. Setup work counts chain hashes for materialising one tree per level before the first signature (top tree at key generation, lower trees at first signing); amortised subtree regeneration over the key lifetime, total lifetime work, tree node/leaf hashing and seed expansion are not counted, so setupHashes is the chain-hash component, proportional to but not equal to total setup hashes. The concrete table fixes n=32,p=34,b=8 (LMOTS_SHA256_N32_W8); other Winternitz widths change p and the per-level charge through the general formulas but are not tabulated. Prices r/q are abstract: mapping a setup unit to wall-clock or energy and a byte to storage/transmission cost is outside the statement. Stateful signing, state backup/rollback safety and security reductions are not formalised. The qualitative HSS size-vs-keygen tradeoff is classical; claimed novelty is the exact frontier package above, which the dedupe found nowhere in either track."
+}
