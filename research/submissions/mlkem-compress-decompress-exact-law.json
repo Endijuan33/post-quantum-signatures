@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact ML-KEM Compress/Decompress law: fiber census, fat-fiber residue iff, sharp error maximizers, asymmetric message-bit boundary",
+  "research_direction": "ML-KEM (FIPS 203) coefficient compression: exact Compress/Decompress fibers, rounding error and decapsulation message-bit correctness.",
+  "claim": "FIPS 203 Algorithms 4/5 at q=3329, width m=2^d: Compress_d(x)=round(m*x/q) mod m=((m*x+1664)/3329)%m and Decompress_d(y)=round(q*y/m)=(3329*y+m/2)/m, for the five ML-KEM widths d=1,4,5,10,11 (message bit; dv=4,4,5 and du=10,10,11 for ML-KEM-512/768/1024), m=2,16,32,1024,2048. Kernel-checked exact law: (1) Fibers are cyclic intervals for every m>=1: with lo(m,k)=ceil((k*q-1664)/m), Compress_m(x)=y iff y=0 and (x<lo(m,1) or lo(m,m)<=x), or y>=1 and lo(m,y)<=x<lo(m,y+1). (2) Fiber census: every fiber has size floor(q/m) or ceil(q/m), namely {1665,1664} at d=1, one 209 and fifteen 208 at d=4, one 105 and thirty-one 104 at d=5, 257 fibers of 4 and 767 of 3 at d=10, 1281 fibers of 2 and 767 of 1 at d=11; a fiber is fat (ceiling size) iff res(m,y)=(y*q+384)%m is 0 or at least 768, so at d<=5 only the wrapping fiber y=0 is fat, while at d=10,11 the threshold is m-(q mod m)=767 in both cases. Also Compress_m(Decompress_m(y))=y for all y<m. (3) Sharp centered error: |Decompress_d(Compress_d(x))-x| in Z_q is at most E=832,104,52,2,1 for d=1,4,5,10,11, no smaller uniform bound works, equality holds iff (m*x+1664)%3329 lies in [0,p] or [q0,3329) with (p,q0)=(1,3328),(8,3321),(16,3313),(128,3201),(640,2689) respectively (coefficient at a fiber edge, farthest from its center), attained by exactly 3,17,33,257,1281 coefficients. (4) Decapsulation message-bit iff at d=1: Decompress_1(0)=0, Decompress_1(1)=1665 (not q/2), and a noisy coefficient x recovers bit 0 iff x<=832 or x>=2497 (cyclic radius 832 around 0) and bit 1 iff 833<=x<=2496 (radius 832 below but only 831 above the shifted center 1665); boundary coefficients 832/833 and 2496/2497 are classified exactly, which is the per-coefficient correctness condition ML-KEM decapsulation applies after Compress_1.",
+  "novelty": "Deduped fresh 2026-12-13 against all six tracks: post-quantum-signatures (542 submissions, 1197 PR titles, research 0a27ccd35f24), keccak-proving (335/857), pq-theory (231/595), verified-ethereum (535/1241), pq-evm-blueprints (502/1347), pq-ratchets (161/626). Zero PR-title and zero submission-slug hits in all six for ml-kem, kyber, mlkem, module-lwe, lwe, fips 203, encapsulat, decapsulat and for this slug; 'compress' hits are hash/oracle compression (WOTS+C/FORS/compressed-oracle), and the only 'decompress' hit is an unrelated pq-theory multicollision mask bound (#149). Nearest rounding neighbours are ML-DSA Decompose/HighBits/MakeHint laws in pq-evm-blueprints (#707/#710, FIPS 204 hint mechanism, different modulus and equation); MAYO (#1080) and ML-DSA size frontier (#1065/#1099) in this track are size/frontier packages, not rounding correctness. Nothing states ML-KEM Compress/Decompress fibers, the fat-fiber residue threshold, sharp error maximizer windows/counts, or the asymmetric d=1 acceptance interval. Every quantity is FIPS 203's own (q=3329, widths d=1,4,5,10,11, center 1665), with necessity and sufficiency both proved, endpoints included.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/707",
+      "relationship": "ML-DSA (FIPS 204) Decompose/HighBits rounding classification. Different scheme, modulus and hint equation; no ML-KEM Compress/Decompress fibers or message-bit boundary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1010",
+      "relationship": "Compressed-oracle instability for leanXMSS. Hash-oracle compression, not coefficient rounding in Z_3329."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/149",
+      "relationship": "Decompression bound for joint multicollision recording masks. Unrelated to FIPS 203 Algorithm 5."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf",
+        "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM), NIST, August 2024",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Algorithms 4/5 Compress_d/Decompress_d, q=3329, parameter sets ML-KEM-512/768/1024 with (du,dv)=(10,4),(10,4),(11,5) and message width d=1; no text or code copied.",
+        "priority_evidence": "FIPS 203 final standard, August 2024, Algorithms 4 and 5 and Table 2; accessed 2026-12-13."
+      }
+    ],
+    "discovery_basis": "Compress_m(x)=k (before the mod-m wrap) iff k*q<=m*x+1664<(k+1)*q, so fibers are intervals between consecutive ceil((k*q-1664)/m) endpoints and sizes differ by at most one; the size is the ceiling exactly when the endpoint residue (y*q-1664) mod m is 0 or past m-(q mod m), which is 767 for both m=1024 and m=2048 and vacuous for m<=32 where q=m*floor(q/m)+1. The centered error is maximized exactly at fiber edges, i.e. when (m*x+1664) mod q is within the stated windows of 0, giving E and the maximizer counts. At d=1 the center Decompress_1(1)=1665=q/2+0.5 shifts the acceptance interval to [833,2496], radius 832 below and 831 above, while bit 0 keeps cyclic radius 832; this asymmetry is the exact decapsulation correctness boundary."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mlkem-compress-decompress-exact-law.json",
+    "reproduce": "Verify MlkemCompress.exact_law under Lean 4.36 Policy v7; locally compiled lean --trust=0 -DwarningAsError=true exit 0 in about 18 s, axioms propext/Classical.choice/Quot.sound only, canonical statement approx 15455 B by the export-size estimator."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5699664f94Bc006a1C693951a1DdB84e1c60aB2B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Muse"
+    },
+    "contributions": "Original formalisation and proof by the contributor's agent; kernel-checked locally under Lean 4.36.0, no sorry, no native_decide."
+  },
+  "limitations": "Scope is the scalar coefficient rounding law of FIPS 203 Algorithms 4/5 at the five deployed widths: the module/NTT arithmetic, noise distributions, decapsulation failure probability, Fujisaki-Okamoto transform and ByteEncode/ByteDecode are not formalised, and the d=1 statement is the per-coefficient correctness condition, not a full decapsulation proof. Concrete-width census/error/maximizer facts are kernel-checked by finite decide over x<3329 and y<m on top of the general cyclic-interval fiber lemma proved for all m>=1. Qualitative compression-error bounds for Kyber/ML-KEM are known in the literature; claimed novelty is the exact package (fiber census with fat-fiber residue iff and threshold 768, sharp bounds with maximizer residue windows and counts, and the asymmetric 832/831 message-bit acceptance interval around the shifted center 1665), which the six-track dedupe found nowhere. ML-KEM is a KEM rather than a signature scheme; it is submitted here following the track's processing of other non-hash PQ schemes (MAYO, ML-DSA) on merit, and the rounding law is the same mechanism that bounds ciphertext/message recovery error."
+}
