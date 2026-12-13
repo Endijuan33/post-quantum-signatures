@@ -1,0 +1,77 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact FAEST all-but-one GGM opening optimality: kappa-node lower bound, sibling-path equality, unique small-VOLE split, batching gap",
+  "research_direction": "FAEST (VOLE-in-the-head) GGM tree opening size: all-but-one vector commitment decommitment optimality and small-VOLE repetition split.",
+  "claim": "Model: a GGM tree with 2^kappa leaves (one FAEST small-VOLE instance of bit length kappa, vector length 2^kappa), opened all-but-one by revealing disjoint dyadic nodes; c_i counts revealed nodes whose subtree has 2^i leaves, so the revealed leaves total val(c)=sum_i c_i 2^i. Kernel-checked: (1) Lower bound and equality profile: if val(c)+1=2^(length c), i.e. the revealed nodes cover exactly all but one leaf, then the number of revealed nodes sum(c) is at least kappa=length c, and sum(c)=kappa iff c_i=1 for every i, i.e. exactly one node of each dyadic size 1,2,...,2^(kappa-1). (2) Matching construction: for every kappa the count profile c=(1,...,1) attains val(c)+1=2^kappa with exactly kappa nodes; this is the sibling path to the hidden leaf, so the kappa-node opening used by FAEST VC.Open is optimal among all dyadic-node openings, and every optimal opening has the sibling-path size profile. (3) Unique waste-free small-VOLE split: for security parameter lambda and tau repetitions, a instances of bit length floor(lambda/tau)+1 and b instances of bit length floor(lambda/tau) with a+b=tau concatenate to exactly lambda bits iff a=lambda mod tau and b=tau-(lambda mod tau); hence the FAEST split tau_0=lambda mod tau, tau_1=tau-tau_0, k0=ceil(lambda/tau), k1=floor(lambda/tau) is the unique split of this two-length form, and the per-instance opening floors sum to sum_i kappa_i=lambda nodes, i.e. lambda^2/8 bytes at lambda bits per node, for tau independent trees. (4) Concrete FAEST v3.0 (1 Sep 2026) sets (lambda,tau,Topen,ell,nmult,sig bytes)=(128,11,102,960,312,4066),(128,17,108,960,312,5170),(192,16,162,1728,504,9410),(192,24,163,1728,504,11738),(256,22,225,2208,696,16626),(256,33,229,2208,704,20856) each satisfy the split identity, Topen<lambda with batching savings lambda-Topen=26,20,30,29,31,27 nodes respectively, opening bytes Topen*lambda/8=1632,1728,3888,3912,7200,7328 against independent-tree floors lambda^2/8=2048,2048,4608,4608,8192,8192, and the v3.0 signature-size formula 8*sig=tau*ell+10*nmult+11*lambda+Topen*lambda+3*lambda*tau+160 (nmask=10, dzk=7, nleafcom=3). So batch BAVC opening beats the independent-tree floor by exactly those node counts at the Topen threshold, and no per-instance dyadic opening can beat kappa nodes.",
+  "novelty": "Deduped 2026-12-13 against post-quantum-signatures (541 submissions, 1195 PR titles through #1196), pq-theory (230 submissions, 592 PR titles) and keccak-proving (334 submissions, 857 PR titles): faest, ggm, bavc, all-but-one, decommit, seed tree, vector commitment, vole, mpc-in-the-head, sdith, picnic, mqom, ryde, aimer, perk, hawk, sqisign, snova, uov all zero hits in all three tracks. Nearest neighbours: exact dyadic subtree classification for XMSS/FORS Merkle trees with sibling sizes summing to 2^H-1 (#609, states the sibling construction sizes, no opening lower bound over all dyadic covers, no equality profile, no FAEST); exact dyadic revocation cover for compromised leaf sets (#1093, revocation, not all-but-one decommitment); exact dyadic accumulator frontier with popcount floor (#1000, accumulator merges, not GGM opening or VOLE split); XMSS two-leaf shared authentication-path law (#976) and XMSS authentication path completeness (#837, opening one leaf, the dual problem); exact q-ary Merkle arity Pareto frontier (#981, arity choice). None states a FAEST/VOLEitH result, the kappa-node all-but-one opening lower bound with sibling-profile equality iff, the uniqueness of the FAEST small-VOLE split, the lambda-node independent-tree floor, or the exact v3.0 batching gaps. Every quantity is a FAEST scheme quantity (small-VOLE bit lengths, tau repetitions, GGM opening nodes, Topen threshold), not a generic coding object.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/609",
+      "relationship": "Exact dyadic subtree classification for XMSS/FORS Merkle trees; sibling sizes sum to 2^H-1. States construction sizes; no all-but-one opening lower bound, equality profile, or FAEST split."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1093",
+      "relationship": "Exact dyadic revocation cover for arbitrary compromised leaf sets. Revocation covers, not GGM all-but-one decommitment optimality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1000",
+      "relationship": "Exact dyadic accumulator frontier with popcount floor and batch merges. Accumulator state, not VOLEitH opening or repetition split."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/976",
+      "relationship": "XMSS two-leaf shared authentication-path law, multiproof node count. Opening leaves in a Merkle tree; dual to revealing all but one GGM leaf."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/981",
+      "relationship": "Exact q-ary Merkle arity Pareto frontier. Arity tradeoff; no FAEST parameter or opening optimality."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://faest.info/faest-spec-v3.0.pdf",
+        "title": "FAEST v3: Algorithm Specifications, version 3.0, 1 Sep 2026",
+        "authors": [
+          "Carsten Baum",
+          "Ward Beullens",
+          "Lennart Braun",
+          "Cyprien Delpech de Saint Guilhem",
+          "Michael Klooß",
+          "Christian Majenz",
+          "Shibam Mukherjee",
+          "Emmanuela Orsini"
+        ],
+        "relationship": "Parameter sets (lambda, tau, Topen, ell, nmult, signature bytes), signature-size formula, BAVC GGM tree opening with Topen threshold; no text or code copied.",
+        "priority_evidence": "FAEST v3.0 specification, 1 Sep 2026, Table 3.2 and Section 5.2; accessed 2026-12-13."
+      },
+      {
+        "reference": "https://pqshield.github.io/nist-sigs-zoo/schemes/faest/",
+        "title": "FAEST, NIST Signatures Zoo (v3.0.0 parameter sets, 1 Sep 2026)",
+        "authors": [
+          "PQShield"
+        ],
+        "relationship": "Cross-check of v3.0.0 signature sizes 4066/5170/9410/11738/16626/20856 bytes; no text or code copied.",
+        "priority_evidence": "Zoo page crawled 2026-12-13."
+      }
+    ],
+    "discovery_basis": "For a dyadic cover of 2^kappa-1 leaves with c_i nodes of size 2^i, c_0 must be odd; removing one leaf node and halving the rest (c_1 + (c_0-1)/2, c_2, ...) gives a cover of 2^(kappa-1)-1 leaves with sum(c)-(c_0+1)/2 nodes, so induction gives sum(c)>=kappa with equality only if c_0=1 at every step, i.e. every c_i=1. The sibling path attains it. Summing the per-instance floors kappa_i over the FAEST split gives lambda exactly because tau_0*k0+tau_1*k1=lambda, and that split is unique among two-length splits since a*(floor(lambda/tau)+1)+b*floor(lambda/tau)=tau*floor(lambda/tau)+a. The v3.0 Topen thresholds sit 20-31 nodes below lambda, quantifying exactly what batch BAVC sharing buys over independent trees."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/faest-all-but-one-ggm-opening-optimality.json",
+    "reproduce": "Verify FaestOpening.exact_opening under Lean 4.36 Policy v7; locally compiled lean --trust=0 -DwarningAsError=true exit 0, axioms propext/Quot.sound only, canonical statement approx 12815 B by the export-size estimator."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5699664f94Bc006a1C693951a1DdB84e1c60aB2B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Muse"
+    },
+    "contributions": "Original formalisation and proof by the contributor's agent; kernel-checked locally under Lean 4.36.0, no sorry, no native_decide."
+  },
+  "limitations": "Scope is the dyadic-node opening model: revealed GGM nodes are disjoint subtrees covering exactly the opened leaves, which is how FAEST VC.Open/BAVC.Open reveal seeds; openings that reveal non-node data, use leaf commitments to reconstruct extra leaves, or share nodes across instances (batch BAVC) are outside the per-instance lower bound, and indeed v3.0 batching beats the lambda-node independent-tree floor by the stated gaps at the Topen threshold, with abort/rejection when a challenge opening exceeds Topen not formalised. The split uniqueness is among splits using only the two lengths floor(lambda/tau) and floor(lambda/tau)+1. Concrete sets are the six FAEST (non-EM) v3.0 sets; FAEST-EM sets, grinding parameter wgrind, leaf commitments (nleafcom=3 blocks per hidden leaf, counted in the size formula but not in the node floor), QuickSilver check costs, and security estimates are not formalised beyond the size-formula check. The sibling-path opening and the qualitative batching saving are known design elements; claimed novelty is the exact lower-bound/equality/uniqueness package with the v3.0 concrete gaps, which the dedupe found nowhere in the three tracks."
+}
