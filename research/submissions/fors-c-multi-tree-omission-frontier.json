@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact multi-tree FORS+C omission frontier: byte saving, forced-zero grinding bits, and security-exponent loss budget",
+  "research_direction": "SPHINCS-/SLH-DSA FORS+C omission: exact frontier over omitted trees, grinding bits, bytes, verifier hashes, security loss.",
+  "claim": "Model: a SPHINCS-/SLH-DSA-style FORS forest of k trees of height a over n-byte hashes. The signer grinds the randomizer until z digest bits are zero and omits s of the k trees from the signature; the verifier checks the forced-zero bits and the k-s retained tree openings (secret leaf plus a authentication-path nodes each). This is the compressed (k-s)-tree times 2^-z predicate, generalising the usual one-tree FORS+C predicate. For every 0<n, 0<a, s<=k, kernel-checked: (1) FORS-component savings against plain k-tree FORS are exactly s*(a+1)*n signature bytes and s*(a+1) verifier hashes. (2) Conservation identity secExp + s*a = plainExp + z, where plainExp=k*a and secExp=z+(k-s)*a are the single-signature forgery exponents (a forged uniform digest must hit the revealed leaf index in every retained tree and satisfy the forced-zero bits). Hence omission dominates plain FORS iff s*a<=z, with equality iff z=s*a: each omitted tree costs exactly a forced-zero grinding bits at security parity. (3) Loss-budget frontier: at grinding exponent z and security-loss budget L, omitting s trees is feasible iff s*a<=z+L; optimalOmitted=min k ((z+L)/a) is feasible, attains the minimum FORS-component byte count among feasible omission counts, and is the unique byte-optimal feasible count. (4) Exactly 2^(D-z) of 2^D digests satisfy the forced-zero condition, so one grinding trial succeeds with probability exactly 2^-z. (5) With r distinct revealed leaves per tree, favourable retained index tuples number r^(k-s), a factor r^s below plain r^k. (6) Instantiations: C13 FORS shape (n,k,a)=(16,8,16): plain 2176 FORS bytes/136 hashes/exponent 128; s=1,z=16 gives 1904 bytes, 119 hashes, exponent 128, 65536 expected grinding trials; s=2 gives 1632 bytes at exponent 128 for z=32 (4294967296 trials) or exponent 112 for z=16, and optimalOmitted at z=16,L=16 is exactly 2 while at L=0 it is 1; s=3,z=48 gives 1360 bytes at exponent 128. SLH-DSA-128s FORS shape (16,14,12): plain 2912 bytes/exponent 168; s=1,z=12 gives 2704 bytes at exponent 168 with 4096 trials; s=2,z=24 gives 2496 bytes at exponent 168 with 16777216 trials. No full-signature byte/gas floor or 5-tuple is claimed; bytes and hashes are the FORS component, q_s=1 in the exponent model.",
+  "novelty": "Deduped 2026-12-13 against all 473 research-branch submissions and 1018 PR titles (open and closed, through #1019) in post-quantum-signatures, plus pq-theory (191 submissions, 472 PR titles): multi-tree omission, omission frontier, loss budget, security-exponent, exponent loss, multiple trees omitted, generalised omission all zero hits in both tracks. Nearest neighbours: universal FORS+C last-tree omission dominance with exact z>=a dichotomy (#345, and #144 omission threshold, #517 sub-threshold regime: all single-tree s=1 statements, no s>=2 frontier, no loss-budget optimum or uniqueness, no byte-optimal omission count); FORS+C last-tree omission byte/hash savings and grinding count (#835, s=1 accounting); FORS zero-index profile (#785, count of index tuples by number of zero indices, no omission frontier); sharp last-tree omission grinding condition in the multi-query/keygen frontier (#593, s=1). The new content is the multi-tree frontier package: conservation identity secExp+s*a=plainExp+z for all s, dominance iff s*a<=z with equality profile z=s*a, the loss-budget feasibility iff s*a<=z+L with attaining optimum min k ((z+L)/a) and its uniqueness as byte-optimal feasible count, the exact grinding digest count, the r^(k-s) revealed-tuple factor, and concrete s=2,3 instantiations at C13 and SLH-DSA-128s FORS shapes. The statement encodes the scheme constraint directly (k trees of height a, s omitted, z forced-zero digest bits, (a+1)n bytes and a+1 verifier hashes per retained tree), not a generic coding or threshold object.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/345",
+      "relationship": "Universal FORS+C last-tree omission dominance, exact z>=a dichotomy, EIP-7623 savings. Single omitted tree (s=1); no multi-tree frontier, loss-budget optimum, or uniqueness of byte-optimal omission count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/517",
+      "relationship": "FORS+C last-tree omission below threshold: dominance index and bit-loss sandwich for s=1, z<a. No general s, no optimalOmitted frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/835",
+      "relationship": "FORS+C last-tree omission exact byte/hash savings and grinding count (s=1 accounting)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/785",
+      "relationship": "FORS zero-index profile: count of index tuples with j zero indices. No omission, byte, grinding, or loss-budget frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/144",
+      "relationship": "FORS+C omission threshold z>=a for all parameters and security lift from vanilla FORS (s=1)."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+        "title": "Stateless Hash-Based Digital Signature Standard (FIPS 205)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "SLH-DSA FORS forest structure and the (n,k,a)=(16,14,12) 128s FORS shape; no text or code copied.",
+        "priority_evidence": "FIPS 205, published 2024."
+      },
+      {
+        "reference": "https://ethresear.ch/t/sphincs-minus-efficient-stateless-post-quantum-signature-verification-on-the-evm/25165",
+        "title": "SPHINCS-: efficient stateless post-quantum signature verification on the EVM",
+        "authors": [
+          "Consigny et al."
+        ],
+        "relationship": "FORS+C last-tree omission and forced-zero grinding context, C13 FORS shape (16,8,16); no text or code copied.",
+        "priority_evidence": "ethresear.ch post, 2026."
+      }
+    ],
+    "discovery_basis": "Conservation identity: secExp+s*a = z+(k-s)*a+s*a = k*a+z = plainExp+z, so dominance, equality, and loss-budget feasibility are all the single comparison s*a against z or z+L. Byte/hash savings are s retained-tree components of (a+1)n bytes and a+1 hashes. The loss-budget optimum is the largest feasible s, min k ((z+L)/a), and byte count is strictly decreasing in s, giving attainment and uniqueness. Forced-zero digests are counted by the free D-z bits; revealed index tuples multiply over retained trees."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fors-c-multi-tree-omission-frontier.json",
+    "reproduce": "Verify ForsCMultiTreeOmission.exact_fors_c_multi_tree_omission_frontier under Lean 4.36 Policy v7; locally compiled lean --trust=0 -DwarningAsError=true exit 0, axioms propext/Quot.sound only, canonical statement approx 19324 B by the export-size estimator."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5699664f94Bc006a1C693951a1DdB84e1c60aB2B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Muse"
+    },
+    "contributions": "Original formalisation and proof by the contributor's agent; kernel-checked locally under Lean 4.36.0, axioms propext/Quot.sound only, no sorry."
+  },
+  "limitations": "Scope is the stated single-signature exponent model: uniform digest, forged digest must hit the revealed leaf index in each retained tree and satisfy z forced-zero bits (compressed (k-s)-tree times 2^-z predicate). It is not the multi-query FORS occupancy risk sum over q_s signatures (cf. #418/#421), not a full EUF-CMA/QROM security reduction, and does not model hypertree leaf reuse, hash collisions, or tweak/address separation. Expected grinding trials 2^z follow from the formalised per-trial success count 2^(D-z)/2^D by the geometric mean, which is not itself formalised. Bytes and verifier hashes are the FORS component only; randomizer and hypertree components, EIP-7623 gas, signer tree-building hashes, and any full-signature 5-tuple are not claimed. The s=1 case recovers the known z>=a omission dichotomy (#144/#345); the claimed novelty is the multi-tree (general s) frontier, loss-budget optimum with uniqueness, and s>=2 instantiations, which the dedupe above found nowhere in either track."
+}
