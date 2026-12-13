@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact MAYO level-I public-key/signature frontier: whipping excess, nibble packing, price intervals and never-optimal sets",
+  "research_direction": "MAYO (round-3 specification) level-I parameter choice: compact public-key bytes vs signature bytes at fixed security level.",
+  "claim": "Model: MAYO over GF(16) with n variables, m equations, oil dimension o, whipping parameter k. The compact public key is the 16-byte seed_pk plus the stored block P3 (m upper-triangular o-by-o matrices, m*o(o+1)/2 nibbles, two nibbles per byte); a signature is k vectors in GF(16)^n (k*n nibbles) plus a 24-byte salt at level I. Signing solves a linear system of m equations in k*o oil unknowns. Kernel-checked: (1) For every m,o,k with m,o>0, 2*tri(o)=o(o+1) for the triangular count, and k is feasible and one-step infeasible (m<=k*o and k=0 or m>(k-1)*o) iff k is feasible and least such. (2) The nine round-3 level-I sets (n,m,o,k)=(88,80,8,10),(85,76,9,9),(80,70,10,7),(77,66,11,6),(86,64,13,5),(98,64,16,4),(102,62,21,3),(110,60,30,2),(146,58,58,1) attain (pk,sig) bytes (1456,464),(1726,407),(1941,304),(2194,255),(2928,239),(4368,220),(7177,177),(13966,134),(49635,97) from the byte formulas; whipping excess k*o-m is 0,5,0,0,1,0,1,0,0 respectively, k is the least feasible whipping parameter in every case, and every stored P3 block has an even nibble count, i.e. zero padding nibbles (the (85,76,9,9) signature has k*n=765, one padding nibble; the other eight have even k*n). (3) At byte prices p per public-key byte and q per signature byte, a level-I set is cost-optimal over all nine sets iff its price interval holds, endpoints included: MAYO1 (1456,464) iff 32q<=97p; (1941,304) iff 97p<=32q and 49q<=253p; (2194,255) iff 253p<=49q and 8q<=367p; MAYO2 (2928,239) iff 367p<=8q and 62q<=4249p; (7177,177) iff 4249p<=62q and 43q<=6789p; (13966,134) iff 6789p<=43q and 37q<=35669p; (49635,97) iff 35669p<=37q. The remaining two sets (1726,407) and (4368,220) are optimal iff p=q=0: they lie strictly above the chord between their envelope neighbours, so no nonzero price makes them optimal, although all nine points are Pareto-optimal. An optimal set whose interval no other set satisfies is the unique optimum. (4) Corollary at p=1, q=N (one public key plus N signatures): the optimum is MAYO1 iff N<=3, then (1941,304) for 4<=N<=5, (2194,255) for 6<=N<=45, MAYO2 for 46<=N<=68, (7177,177) for 69<=N<=157, (13966,134) for 158<=N<=964, and (49635,97) iff 965<=N; in particular MAYO1 has the smallest certificate pk+sig=1920 bytes at level I.",
+  "novelty": "Deduped 2026-12-13 against all 500 research-branch submissions and 1070 PR titles (open and closed, through #1071) in post-quantum-signatures, plus pq-theory (204 submissions, 513 PR titles): mayo, uov, snova, whipping, oil, vinegar, nibble, key size, amortised/amortized public-key terms all zero hits in both tracks; multivariate has one unrelated hit (Octopus helpers, #556). Nearest neighbours: exact EIP-7623 token frontier for ML-DSA-44 (#1065, lattice scheme, calldata tokens, one parameter set); exact HSS level/height frontier (#1071, hash-based stateful scheme, capacity-fixed); exact WOTS+ digit-length frontier for SLH-DSA (#1041, stateless hash-based radix choice); exact q-ary Merkle arity Pareto frontier (#981, Merkle arity, not a signature parameter set); exact EIP-7623 calldata-floor crossover and Pareto separation (#242, hash-based profiles under gas). None states a MAYO or multivariate frontier, the whipping-excess/minimal-k profile of the round-3 sets, the zero-padding-nibble profile of the stored P3 blocks, the exact price intervals over the nine level-I sets, or that two Pareto-optimal level-I sets are optimal at no nonzero price. Every quantity is a MAYO scheme quantity (seed_pk, stored P3 block, oil dimension, whipping parameter, salt), not a generic coding object.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1065",
+      "relationship": "Exact EIP-7623 token frontier for ML-DSA-44. Lattice scheme and calldata cost; no MAYO parameter frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1071",
+      "relationship": "Exact HSS level/height frontier at fixed capacity with price intervals. Stateful hash-based scheme; different tradeoff variable."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1041",
+      "relationship": "Exact WOTS+ digit-length frontier for SLH-DSA with hash-price intervals. Stateless hash-based radix choice; no multivariate sets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/981",
+      "relationship": "Exact q-ary Merkle arity Pareto frontier. Merkle arity tradeoff; not a signature scheme parameter frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/242",
+      "relationship": "Exact EIP-7623 calldata-floor crossover and Pareto separation for hash-based profiles. Gas cost model; no MAYO sets."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://pqshield.github.io/nist-sigs-zoo/schemes/mayo/",
+        "title": "MAYO, NIST Signatures Zoo (round-3 parameter sets, 31 Aug 2026)",
+        "authors": [
+          "PQShield"
+        ],
+        "relationship": "Round-3 level-I parameter sets (n,m,o,k) and pk/sig byte sizes used as the nine frontier points; no text or code copied.",
+        "priority_evidence": "MAYO round-3 specification, 31 Aug 2026; zoo page crawled 2026-12-13."
+      },
+      {
+        "reference": "https://docs.rs/quadric-mayo/latest/quadric_mayo/",
+        "title": "quadric_mayo: MAYO round-3 submission implementation documentation",
+        "authors": [
+          "quadric_mayo contributors"
+        ],
+        "relationship": "Wire formats: compact public key seed_pk concatenated with P3, signature k vectors over GF(16) plus salt, signing system m equations in k*o unknowns; no code copied.",
+        "priority_evidence": "Round-3 submission documentation, accessed 2026-12-13."
+      }
+    ],
+    "discovery_basis": "Expanding the MAYO byte formulas, pk bytes grow with the stored P3 block m*o(o+1)/4 while sig bytes grow with k*n/2; the nine level-I sets trade these off monotonically, so all nine are Pareto-optimal. Consecutive envelope slope ratios (pk increase)/(sig saving) are 485/160=97/32, 253/49, 734/16=367/8, 4249/62, 6789/43, 35669/37, strictly increasing, so each envelope point is optimal exactly between its neighbouring slopes. The (1726,407) point lies above the MAYO1-(1941,304) chord (97*407 > 43*464+54*304 at equal pk weight) and (4368,220) above the MAYO2-(7177,177) chord, so their neighbour comparisons force p=q=0. Whipping excess k*o-m is at most 5 and k is one-step minimal at every set because (k-1)*o<m<=k*o throughout the table."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mayo-level1-pk-sig-frontier.json",
+    "reproduce": "Verify MayoFrontier.exact_frontier under Lean 4.36 Policy v7; locally compiled lean --trust=0 -DwarningAsError=true exit 0, axioms propext/Classical.choice/Quot.sound, canonical statement approx 22130 B by the export-size estimator."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5699664f94Bc006a1C693951a1DdB84e1c60aB2B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Muse"
+    },
+    "contributions": "Original formalisation and proof by the contributor's agent; kernel-checked locally under Lean 4.36.0, no sorry, no native_decide."
+  },
+  "limitations": "Scope is the nine level-I parameter sets of the MAYO round-3 specification (31 Aug 2026): the two recommended sets MAYO1/MAYO2 and the seven additional level-I sets. Levels III/V, other multivariate schemes, and any later parameter changes are outside the statement; optimality is over these nine sets only, not over all (n,m,o,k). Byte counts are the compact public key (seed_pk plus stored P3) and the signature (k vectors plus 24-byte salt); expanded keys, secret-key size, signing/verification work, and key-expansion cost are not counted, and a recently proposed public-key compression for MAYO/UOV is not part of the round-3 specification and is excluded. Prices p/q are abstract byte prices; mapping them to storage, transmission, or certificate-chain cost is outside the statement, and the N-signature corollary assumes one public key is transmitted once. Security levels and attack estimates for the sets are taken from the specification and are not formalised. The qualitative public-key/signature tradeoff is the stated design purpose of the additional sets; claimed novelty is the exact frontier package above, which the dedupe found nowhere in either track."
+}
